@@ -13,15 +13,21 @@ body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17382b 0,transparent
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit}
 .wrap{width:min(1160px,92%);margin:auto}
+
+/* Navigasi atas */
 .topbar{position:sticky;top:0;z-index:20;background:#0b1110ef;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{font-weight:900;letter-spacing:.5px;font-size:18px}
 .brand span{color:var(--green)}
 .navlinks{display:flex;gap:20px;color:var(--muted);font-size:13px}
 .navlinks a:hover{color:var(--green)}
-.menu{display:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.menu-btn{display:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+
+/* Tampilan */
 .view{display:none}
 .view.active{display:block}
+
+/* Menu pilihan */
 .hero{padding:70px 0 40px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
 .dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 15px var(--green)}
@@ -30,11 +36,12 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:18
 .choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:34px}
 .choice{display:block;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:.2s}
 .choice:hover{border-color:var(--green2);transform:translateY(-2px)}
-.choice .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#1d3b2c;color:var(--green);font-weight:900;margin-bottom:12px}
+.choice.main{border-color:var(--green2);background:linear-gradient(160deg,#1d3b2c,var(--panel))}
+.choice .num{display:inline-grid;place-items:center;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:#1d3b2c;color:var(--green);font-weight:900;margin-bottom:12px}
 .choice strong{display:block;font-size:17px;margin-bottom:6px}
 .choice p{margin:0;color:var(--muted);font-size:13px}
-.choice.main{border-color:var(--green2);background:linear-gradient(160deg,#1d3b2c,var(--panel))}
-.menu-foot{margin-top:30px;color:var(--muted);font-size:13px}
+
+/* Tutorial */
 .backbar{padding:18px 0 0}
 .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:#07130d;font-weight:800;cursor:pointer;display:inline-block}
 .btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
@@ -50,7 +57,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:18
 .content{min-width:0}
 .section{margin-bottom:26px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,32px);box-shadow:var(--shadow)}
 .section-head{display:flex;align-items:flex-start;gap:15px;margin-bottom:18px}
-.number{flex:0 0 38px;height:38px;display:grid;place-items:center;background:#1d3b2c;color:var(--green);font-weight:900;border-radius:12px}
+.number{flex:0 0 38px;height:38px;display:grid;place-items:center;background:#1d3b2c;color:var(--green);font-weight:900;border-radius:12px;padding:0 6px}
 .section h2{font-size:25px;line-height:1.2;margin:3px 0 5px}
 .section-head p,.muted{color:var(--muted);margin:0}
 .section h3{font-size:17px;margin:22px 0 8px}
@@ -64,7 +71,7 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:18
 .callout.danger{background:#3a2022;border-color:var(--red)}
 .callout p{margin:3px 0;color:#d8e7dd}
 .checklist{list-style:none;padding:0;margin:10px 0}
-.checklist li{padding:10px 0;border-bottom:1px solid #263a33;display:flex;gap:10px;align-items:flex-start}
+.checklist li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
 .checklist input{accent-color:var(--green);margin-top:5px;width:17px;height:17px;flex:none}
 .checklist label{cursor:pointer}
 .step{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:17px 0;border-bottom:1px solid var(--line)}
@@ -78,19 +85,20 @@ th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}
 th{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1px}
 td{color:var(--muted)}
 td:first-child{color:var(--text);font-weight:700}
-.search{width:100%;background:#0d1713;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0 14px;outline:none;display:block}
-.search:focus{border-color:var(--green)}
+.field{width:100%;background:#0d1713;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0 14px;outline:none;display:block}
+.field:focus{border-color:var(--green)}
 .faq details{border-bottom:1px solid var(--line);padding:13px 0}
 .faq summary{cursor:pointer;font-weight:700}
 .faq p{color:var(--muted);margin:8px 0 0}
 .footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
 .backtop{position:fixed;right:22px;bottom:22px;border:1px solid var(--line);background:var(--green);color:#07130d;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
+
 @media(max-width:850px){
   .layout{grid-template-columns:1fr}
   .sidebar{position:static}
   .side{display:grid;grid-template-columns:repeat(2,1fr)}
   .navlinks{display:none}
-  .menu{display:block}
+  .menu-btn{display:block}
   .navlinks.open{display:flex;position:absolute;top:71px;left:0;right:0;padding:18px 4%;background:#0b1110;flex-direction:column;border-bottom:1px solid var(--line)}
 }
 @media(max-width:560px){
@@ -112,7 +120,7 @@ td:first-child{color:var(--text);font-weight:700}
     <a href="#masalah">Troubleshooting</a>
     <a href="#tanya">Tanya admin</a>
   </nav>
-  <button class="menu" id="menuBtn" aria-label="Buka menu">☰ Menu</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰ Menu</button>
 </div></header>
 
 <main>
@@ -123,15 +131,14 @@ td:first-child{color:var(--text);font-weight:700}
   <div class="eyebrow"><span class="dot"></span> Panduan pemula</div>
   <h1>Mau ngapain hari ini?<br><span style="color:var(--green)">Pilih di bawah.</span></h1>
   <p>Setiap pilihan hanya membuka bagian yang relevan. Kamu bisa kembali ke menu ini kapan saja.</p>
-
   <div class="choices">
-    <a class="choice main" href="#rakit"><span class="num">01</span><strong>Rakit PC dari awal</strong><p>Tutorial lengkap dari persiapan komponen sampai PC menyala.</p></a>
+    <a class="choice main" href="#rakit"><span class="num">01</span><strong>Rakit PC dari awal</strong><p>Tutorial lengkap dari persiapan sampai PC menyala dan OS terpasang.</p></a>
     <a class="choice" href="#kompat"><span class="num">03</span><strong>Cek kompatibilitas</strong><p>Pastikan CPU, RAM, motherboard, dan casing cocok.</p></a>
     <a class="choice" href="#bios"><span class="num">08</span><strong>Pengaturan BIOS</strong><p>Masuk BIOS, cek perangkat, atur urutan boot.</p></a>
     <a class="choice" href="#os"><span class="num">09</span><strong>Instalasi Windows / OS</strong><p>Buat USB installer, boot, dan ikuti proses instalasi.</p></a>
     <a class="choice" href="#driver"><span class="num">10</span><strong>Driver & pengujian</strong><p>Pasang driver chipset, grafis, LAN, dan audio.</p></a>
     <a class="choice" href="#masalah"><span class="num">11</span><strong>Troubleshooting</strong><p>PC tidak menyala, layar kosong, RAM atau SSD tidak terbaca.</p></a>
-    <a class="choice" href="#tanya"><span class="num">Q&A</span><strong>Tanya admin</strong><p>Kirim pertanyaan dan lihat jawaban admin.</p></a>
+    <a class="choice" href="#tanya"><span class="num">Q&amp;A</span><strong>Tanya admin</strong><p>Kirim pertanyaan dan lihat jawaban admin.</p></a>
     <a class="choice" href="#checklist"><span class="num">✓</span><strong>Checklist</strong><p>Centang progres perakitan dari awal sampai selesai.</p></a>
   </div>
 </section>
@@ -145,41 +152,61 @@ td:first-child{color:var(--text);font-weight:700}
 
 <div class="wrap layout">
 <aside class="sidebar">
-<p class="side-title">DAFTAR ISI</p>
-<nav class="side">
-<a href="#persiapan">01. Persiapan</a><a href="#komponen">02. Kenali komponen</a><a href="#kompatibilitas">03. Cek kompatibilitas</a><a href="#alat">04. Alat & keselamatan</a><a href="#perakitan">05. Langkah merakit</a><a href="#kabel">06. Sambungan kabel</a><a href="#boot">07. Tes pertama</a><a href="#bios">08. Pengaturan BIOS</a><a href="#os">09. Instalasi OS</a><a href="#driver">10. Driver & pengujian</a><a href="#masalah">11. Troubleshooting</a><a href="#tanya">12. Tanya admin</a><a href="#checklist">Checklist akhir</a><a href="#faq">FAQ</a>
-</nav>
-<div class="progressbox"><strong>Progress belajar</strong><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressText">0 dari 0 checklist selesai</small></div>
+  <p class="side-title">DAFTAR ISI</p>
+  <nav class="side" id="sideNav">
+    <a href="#s-persiapan" data-id="s-persiapan">01. Persiapan</a>
+    <a href="#s-komponen" data-id="s-komponen">02. Kenali komponen</a>
+    <a href="#s-kompatibilitas" data-id="s-kompatibilitas">03. Cek kompatibilitas</a>
+    <a href="#s-alat" data-id="s-alat">04. Alat & keselamatan</a>
+    <a href="#s-perakitan" data-id="s-perakitan">05. Langkah merakit</a>
+    <a href="#s-kabel" data-id="s-kabel">06. Sambungan kabel</a>
+    <a href="#s-boot" data-id="s-boot">07. Tes pertama</a>
+    <a href="#s-bios" data-id="s-bios">08. Pengaturan BIOS</a>
+    <a href="#s-os" data-id="s-os">09. Instalasi OS</a>
+    <a href="#s-driver" data-id="s-driver">10. Driver & pengujian</a>
+    <a href="#s-masalah" data-id="s-masalah">11. Troubleshooting</a>
+    <a href="#s-tanya" data-id="s-tanya">12. Tanya admin</a>
+    <a href="#s-checklist" data-id="s-checklist">Checklist akhir</a>
+    <a href="#s-faq" data-id="s-faq">FAQ</a>
+  </nav>
+  <div class="progressbox">
+    <strong>Progress belajar</strong>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <small id="progressText">0 dari 0 checklist selesai</small>
+  </div>
 </aside>
 
 <div class="content">
 
-<section class="section" id="persiapan"><div class="section-head"><div class="number">01</div><div><h2>Persiapan sebelum merakit</h2><p>Rencanakan kebutuhan dan anggaran sebelum membeli komponen.</p></div></div>
+<!-- 01 -->
+<section class="section" id="s-persiapan" data-groups="rakit"><div class="section-head"><div class="number">01</div><div><h2>Persiapan sebelum merakit</h2><p>Rencanakan kebutuhan dan anggaran sebelum membeli komponen.</p></div></div>
 <div class="grid2">
-  <div class="info"><span class="tag">Tentukan kebutuhan</span><strong>PC untuk apa?</strong><p>Office dan sekolah, desain, editing video, pemrograman, atau gaming. Kebutuhan menentukan CPU, RAM, GPU, dan penyimpanan.</p></div>
-  <div class="info"><span class="tag">Atur anggaran</span><strong>Prioritaskan komponen inti</strong><p>Alokasikan dana untuk komponen yang sesuai kebutuhan. Sisakan anggaran untuk monitor, periferal, dan kemungkinan upgrade.</p></div>
+  <div class="info"><span class="tag">Tentukan kebutuhan</span><strong>PC untuk apa?</strong><p>Office, desain, editing video, pemrograman, atau gaming. Kebutuhan menentukan CPU, RAM, GPU, dan penyimpanan.</p></div>
+  <div class="info"><span class="tag">Atur anggaran</span><strong>Prioritaskan komponen inti</strong><p>Alokasikan dana untuk komponen sesuai kebutuhan. Sisakan anggaran untuk monitor, periferal, dan upgrade.</p></div>
 </div>
 <h3>Urutan perencanaan</h3>
 <ol><li>Tulis aplikasi atau game yang akan digunakan.</li><li>Tentukan target resolusi dan performa jika untuk gaming.</li><li>Pilih platform CPU dan motherboard yang cocok.</li><li>Pastikan semua komponen saling kompatibel.</li><li>Beli dari toko tepercaya dan simpan bukti pembelian serta garansi.</li></ol>
 <div class="callout warn"><strong>Catatan penting</strong><p>Jangan membeli komponen hanya karena terlihat keren atau memiliki angka spesifikasi tinggi. Utamakan kecocokan dan kebutuhan penggunaan.</p></div>
 </section>
 
-<section class="section" id="komponen"><div class="section-head"><div class="number">02</div><div><h2>Mengenal semua komponen PC</h2><p>Kenali fungsi setiap bagian sebelum memasangnya.</p></div></div>
+<!-- 02 -->
+<section class="section" id="s-komponen" data-groups="rakit"><div class="section-head"><div class="number">02</div><div><h2>Mengenal semua komponen PC</h2><p>Kenali fungsi setiap bagian sebelum memasangnya.</p></div></div>
 <div class="grid2">
-<div class="info"><strong>CPU / Processor</strong><p>Otak komputer yang memproses instruksi. Perhatikan socket, generasi, kebutuhan daya, dan dukungan motherboard.</p></div>
-<div class="info"><strong>Motherboard</strong><p>Papan utama penghubung seluruh komponen. Perhatikan socket CPU, chipset, ukuran (ATX, mATX, Mini-ITX), RAM, dan konektor.</p></div>
-<div class="info"><strong>RAM</strong><p>Memori sementara untuk aplikasi yang sedang berjalan. Cocokkan generasi DDR, kapasitas, jumlah modul, dan dukungan motherboard.</p></div>
-<div class="info"><strong>Storage: SSD / HDD</strong><p>Tempat menyimpan sistem operasi dan file. SSD NVMe memakai slot M.2; SSD/HDD SATA memakai kabel data dan daya.</p></div>
-<div class="info"><strong>GPU / VGA</strong><p>Pemroses grafis. Tidak selalu wajib karena beberapa CPU punya grafis terintegrasi. Cek panjang kartu, slot PCIe, dan kebutuhan daya.</p></div>
-<div class="info"><strong>PSU / Power Supply</strong><p>Menyuplai listrik ke PC. Pilih unit berkualitas dengan konektor dan kapasitas sesuai kebutuhan sistem.</p></div>
-<div class="info"><strong>Casing</strong><p>Rumah komponen. Pastikan mendukung ukuran motherboard, panjang GPU, tinggi CPU cooler, dan aliran udara.</p></div>
-<div class="info"><strong>CPU Cooler & Fan</strong><p>Menjaga suhu CPU dan casing. Cek dukungan socket, ukuran radiator/heatsink, serta arah aliran udara.</p></div>
+  <div class="info"><strong>CPU / Processor</strong><p>Otak komputer yang memproses instruksi. Perhatikan socket, generasi, kebutuhan daya, dan dukungan motherboard.</p></div>
+  <div class="info"><strong>Motherboard</strong><p>Papan utama penghubung seluruh komponen. Perhatikan socket CPU, chipset, ukuran (ATX, mATX, Mini-ITX), RAM, dan konektor.</p></div>
+  <div class="info"><strong>RAM</strong><p>Memori sementara untuk aplikasi yang berjalan. Cocokkan generasi DDR, kapasitas, jumlah modul, dan dukungan motherboard.</p></div>
+  <div class="info"><strong>Storage: SSD / HDD</strong><p>Tempat menyimpan sistem operasi dan file. SSD NVMe memakai slot M.2; SSD/HDD SATA memakai kabel data dan daya.</p></div>
+  <div class="info"><strong>GPU / VGA</strong><p>Pemroses grafis. Tidak selalu wajib jika CPU punya grafis terintegrasi. Cek panjang kartu, slot PCIe, dan kebutuhan daya.</p></div>
+  <div class="info"><strong>PSU / Power Supply</strong><p>Menyuplai listrik ke PC. Pilih unit berkualitas dengan konektor dan kapasitas yang sesuai.</p></div>
+  <div class="info"><strong>Casing</strong><p>Rumah komponen. Pastikan mendukung ukuran motherboard, panjang GPU, tinggi CPU cooler, dan aliran udara.</p></div>
+  <div class="info"><strong>CPU Cooler & Fan</strong><p>Menjaga suhu CPU dan casing. Cek dukungan socket, ukuran radiator/heatsink, serta arah aliran udara.</p></div>
 </div>
 <h3>Komponen tambahan</h3>
 <p class="muted">Monitor, keyboard, mouse, headset/speaker, kabel display (HDMI/DisplayPort), kabel listrik, dan koneksi internet. Thermal paste diperlukan jika cooler tidak memiliki pasta bawaan atau pasta perlu diganti.</p>
 </section>
 
-<section class="section" id="kompatibilitas"><div class="section-head"><div class="number">03</div><div><h2>Cek kompatibilitas komponen</h2><p>Langkah ini mencegah komponen tidak bisa dipasang atau tidak bekerja.</p></div></div>
+<!-- 03 -->
+<section class="section" id="s-kompatibilitas" data-groups="rakit kompat"><div class="section-head"><div class="number">03</div><div><h2>Cek kompatibilitas komponen</h2><p>Langkah ini mencegah komponen tidak bisa dipasang atau tidak bekerja.</p></div></div>
 <div class="tablewrap"><table><thead><tr><th>Bagian</th><th>Yang harus diperiksa</th></tr></thead><tbody>
 <tr><td>CPU ↔ Motherboard</td><td>Socket sama dan CPU tercantum pada daftar dukungan motherboard. Periksa versi BIOS minimum.</td></tr>
 <tr><td>RAM ↔ Motherboard</td><td>Jenis DDR harus cocok. Cek kapasitas maksimum, kecepatan yang didukung, dan daftar QVL jika tersedia.</td></tr>
@@ -191,135 +218,127 @@ td:first-child{color:var(--text);font-weight:700}
 <div class="callout"><strong>Tips</strong><p>Buka halaman spesifikasi resmi motherboard dan casing. Jangan hanya mengandalkan tulisan “cocok” dari iklan toko.</p></div>
 </section>
 
-<section class="section" id="alat"><div class="section-head"><div class="number">04</div><div><h2>Alat dan keselamatan</h2><p>Siapkan area kerja yang bersih, terang, dan tidak berantakan.</p></div></div>
+<!-- 04 -->
+<section class="section" id="s-alat" data-groups="rakit"><div class="section-head"><div class="number">04</div><div><h2>Alat dan keselamatan</h2><p>Siapkan area kerja yang bersih, terang, dan tidak berantakan.</p></div></div>
 <div class="grid2">
   <div class="info"><strong>Alat yang dibutuhkan</strong><p>Obeng plus magnet kecil, cable ties/velcro, wadah sekrup, kain microfiber, dan manual motherboard/casing.</p></div>
   <div class="info"><strong>Persiapan tempat</strong><p>Meja datar, pencahayaan cukup, tangan kering, jauh dari cairan, dan hindari karpet yang mudah menghasilkan listrik statis.</p></div>
 </div>
-<div class="callout danger"><strong>Keselamatan wajib</strong><p>Matikan dan cabut kabel listrik sebelum memasang atau melepas komponen. Jangan pernah membuka casing PSU karena bagian dalamnya dapat menyimpan tegangan berbahaya. Jika ragu, minta bantuan teknisi atau orang dewasa yang berpengalaman.</p></div>
+<div class="callout danger"><strong>Keselamatan wajib</strong><p>Matikan dan cabut kabel listrik sebelum memasang atau melepas komponen. Jangan pernah membuka casing PSU. Jika ragu, minta bantuan teknisi atau orang yang berpengalaman.</p></div>
 <ul>
-<li>Sentuh bagian logam casing yang tidak dicat sebelum memegang komponen, atau gunakan gelang antistatis dengan benar.</li>
-<li>Pegang komponen di bagian tepi; jangan menyentuh pin, kontak emas, atau jalur sirkuit.</li>
-<li>Jangan memaksa konektor atau komponen. Periksa arah dan posisi notch terlebih dahulu.</li>
-<li>Simpan sekrup agar tidak tertinggal di dalam casing.</li>
+  <li>Sentuh bagian logam casing yang tidak dicat sebelum memegang komponen, atau gunakan gelang antistatis.</li>
+  <li>Pegang komponen di bagian tepi; jangan menyentuh pin, kontak emas, atau jalur sirkuit.</li>
+  <li>Jangan memaksa konektor atau komponen. Periksa arah dan posisi notch terlebih dahulu.</li>
+  <li>Simpan sekrup agar tidak tertinggal di dalam casing.</li>
 </ul>
 </section>
 
-<section class="section" id="perakitan"><div class="section-head"><div class="number">05</div><div><h2>Langkah-langkah merakit PC</h2><p>Ikuti urutan umum ini. Bentuk soket dan pengunci dapat berbeda antarproduk, jadi selalu ikuti manual resmi.</p></div></div>
-<div class="step"><div class="stepno">1</div><div><strong>Siapkan motherboard di atas kotaknya</strong><p>Letakkan motherboard di permukaan bersih dan tidak konduktif. Hindari meletakkannya di atas bagian luar kantong antistatis.</p></div></div>
-<div class="step"><div class="stepno">2</div><div><strong>Pasang processor (CPU)</strong><p>Buka pengunci socket sesuai manual. Cocokkan tanda segitiga pada CPU dengan tanda di socket, letakkan perlahan tanpa tekanan, lalu kunci kembali. Jangan menyentuh pin atau kontak.</p></div></div>
-<div class="step"><div class="stepno">3</div><div><strong>Pasang RAM</strong><p>Buka pengunci slot yang diperlukan. Cocokkan celah pada RAM dengan tonjolan slot, lalu tekan rata sampai pengunci mengunci. Untuk dua keping, cek slot rekomendasi di manual (sering A2 dan B2).</p></div></div>
-<div class="step"><div class="stepno">4</div><div><strong>Pasang SSD M.2 (jika digunakan)</strong><p>Temukan slot M.2 yang sesuai. Lepas heatsink bila ada, masukkan SSD dengan sudut sesuai petunjuk, turunkan, lalu kencangkan menggunakan pengunci yang disediakan. Pasang kembali heatsink dan lepaskan plastik pelindung thermal pad.</p></div></div>
-<div class="step"><div class="stepno">5</div><div><strong>Pasang CPU cooler</strong><p>Jika cooler belum memiliki thermal paste bawaan, gunakan pasta sesuai petunjuk produsennya. Pasang bracket dan cooler secara merata, lalu sambungkan kipas ke CPU_FAN. Jangan lupa melepas plastik pelindung dasar cooler.</p></div></div>
-<div class="step"><div class="stepno">6</div><div><strong>Siapkan casing</strong><p>Buka panel casing, periksa posisi standoff agar sesuai lubang motherboard. Pasang I/O shield terpisah jika motherboard memilikinya dan bukan model terintegrasi.</p></div></div>
-<div class="step"><div class="stepno">7</div><div><strong>Pasang motherboard ke casing</strong><p>Turunkan motherboard dengan hati-hati, sejajarkan port belakang dan lubang sekrup dengan standoff. Kencangkan sekrup secukupnya, jangan terlalu kuat.</p></div></div>
-<div class="step"><div class="stepno">8</div><div><strong>Pasang power supply (PSU)</strong><p>Tempatkan PSU sesuai arah ventilasi casing. Kencangkan sekrup PSU. Gunakan hanya kabel modular bawaan PSU tersebut; kabel modular dari PSU lain belum tentu kompatibel.</p></div></div>
-<div class="step"><div class="stepno">9</div><div><strong>Pasang storage SATA dan GPU</strong><p>Pasang SSD/HDD SATA pada dudukannya lalu sambungkan kabel data dan daya. Jika memakai GPU, pasang di slot PCIe utama sesuai manual dan kencangkan bracket casing.</p></div></div>
-<div class="step"><div class="stepno">10</div><div><strong>Rapikan kabel dan periksa ulang</strong><p>Atur kabel agar tidak menyentuh kipas. Pastikan tidak ada sekrup lepas, konektor miring, atau plastik pelindung yang tertinggal.</p></div></div>
+<!-- 05 -->
+<section class="section" id="s-perakitan" data-groups="rakit"><div class="section-head"><div class="number">05</div><div><h2>Langkah-langkah merakit PC</h2><p>Ikuti urutan umum ini. Bentuk soket dan pengunci dapat berbeda antarproduk, jadi selalu ikuti manual resmi.</p></div></div>
+<div class="step"><div class="stepno">1</div><div><strong>Siapkan motherboard di atas kotaknya</strong><p>Letakkan motherboard di permukaan bersih dan tidak konduktif.</p></div></div>
+<div class="step"><div class="stepno">2</div><div><strong>Pasang processor (CPU)</strong><p>Buka pengunci socket sesuai manual. Cocokkan tanda segitiga pada CPU dengan tanda di socket, letakkan perlahan tanpa tekanan, lalu kunci kembali.</p></div></div>
+<div class="step"><div class="stepno">3</div><div><strong>Pasang RAM</strong><p>Buka pengunci slot. Cocokkan celah pada RAM dengan tonjolan slot, lalu tekan rata sampai pengunci mengunci. Untuk dua keping, cek slot rekomendasi di manual (sering A2 dan B2).</p></div></div>
+<div class="step"><div class="stepno">4</div><div><strong>Pasang SSD M.2 (jika digunakan)</strong><p>Lepas heatsink bila ada, masukkan SSD dengan sudut sesuai petunjuk, turunkan, lalu kencangkan dengan pengunci. Pasang kembali heatsink dan lepaskan plastik pelindung thermal pad.</p></div></div>
+<div class="step"><div class="stepno">5</div><div><strong>Pasang CPU cooler</strong><p>Jika cooler belum memiliki thermal paste bawaan, gunakan pasta sesuai petunjuk produsen. Pasang bracket dan cooler secara merata, lalu sambungkan kipas ke CPU_FAN.</p></div></div>
+<div class="step"><div class="stepno">6</div><div><strong>Siapkan casing</strong><p>Buka panel casing, periksa posisi standoff agar sesuai lubang motherboard. Pasang I/O shield jika motherboard memerlukannya.</p></div></div>
+<div class="step"><div class="stepno">7</div><div><strong>Pasang motherboard ke casing</strong><p>Turunkan motherboard dengan hati-hati, sejajarkan port belakang dan lubang sekrup dengan standoff. Kencangkan sekrup secukupnya.</p></div></div>
+<div class="step"><div class="stepno">8</div><div><strong>Pasang power supply (PSU)</strong><p>Tempatkan PSU sesuai arah ventilasi casing. Gunakan hanya kabel modular bawaan PSU tersebut.</p></div></div>
+<div class="step"><div class="stepno">9</div><div><strong>Pasang storage SATA dan GPU</strong><p>Pasang SSD/HDD SATA pada dudukannya lalu sambungkan kabel data dan daya. Pasang GPU di slot PCIe utama dan kencangkan bracket casing.</p></div></div>
+<div class="step"><div class="stepno">10</div><div><strong>Rapikan kabel dan periksa ulang</strong><p>Atur kabel agar tidak menyentuh kipas. Pastikan tidak ada sekrup lepas atau konektor miring.</p></div></div>
 </section>
 
-<section class="section" id="kabel"><div class="section-head"><div class="number">06</div><div><h2>Mengenal sambungan kabel</h2><p>Pastikan setiap konektor masuk ke port yang tepat dan arahnya benar.</p></div></div>
+<!-- 06 -->
+<section class="section" id="s-kabel" data-groups="rakit"><div class="section-head"><div class="number">06</div><div><h2>Mengenal sambungan kabel</h2><p>Pastikan setiap konektor masuk ke port yang tepat dan arahnya benar.</p></div></div>
 <div class="tablewrap"><table><thead><tr><th>Kabel / konektor</th><th>Fungsi dan lokasi</th></tr></thead><tbody>
 <tr><td>24-pin ATX</td><td>Daya utama motherboard dari PSU.</td></tr>
 <tr><td>4+4 / 8-pin EPS CPU</td><td>Daya CPU, biasanya di area atas motherboard. Jangan tertukar dengan kabel PCIe GPU.</td></tr>
 <tr><td>PCIe 6+2 / 12VHPWR sesuai GPU</td><td>Daya tambahan kartu grafis jika dibutuhkan. Ikuti panduan GPU dan PSU.</td></tr>
-<tr><td>SATA Power</td><td>Daya untuk SSD/HDD SATA dan perangkat tertentu.</td></tr>
+<tr><td>SATA Power</td><td>Daya untuk SSD/HDD SATA.</td></tr>
 <tr><td>SATA Data</td><td>Menghubungkan SSD/HDD SATA ke port SATA motherboard.</td></tr>
 <tr><td>Front Panel</td><td>Tombol power, reset, dan lampu casing. Posisi pin kecil berbeda; lihat diagram manual.</td></tr>
 <tr><td>USB / HD AUDIO</td><td>Menghubungkan port USB dan audio depan casing ke motherboard.</td></tr>
 <tr><td>CPU_FAN / SYS_FAN</td><td>Daya dan kontrol kipas CPU atau kipas casing.</td></tr>
 </tbody></table></div>
-<div class="callout warn"><strong>Perhatian konektor GPU</strong><p>Jangan memaksa konektor daya GPU. Untuk konektor 12VHPWR/12V-2x6, ikuti instruksi produsen, pastikan terpasang penuh, dan hindari menekuk kabel tajam tepat di dekat konektor.</p></div>
+<div class="callout warn"><strong>Perhatian konektor GPU</strong><p>Jangan memaksa konektor daya GPU. Untuk 12VHPWR/12V-2x6, pastikan terpasang penuh dan hindari menekuk kabel tajam di dekat konektor.</p></div>
 </section>
 
-<section class="section" id="boot"><div class="section-head"><div class="number">07</div><div><h2>Pengecekan dan tes pertama</h2><p>Lakukan pemeriksaan sebelum menghubungkan listrik.</p></div></div>
+<!-- 07 -->
+<section class="section" id="s-boot" data-groups="rakit"><div class="section-head"><div class="number">07</div><div><h2>Pengecekan dan tes pertama</h2><p>Lakukan pemeriksaan sebelum menghubungkan listrik.</p></div></div>
 <ul class="checklist">
-<li><input type="checkbox" class="task"><label>Motherboard terpasang pada standoff yang benar.</label></li>
-<li><input type="checkbox" class="task"><label>Kabel 24-pin motherboard dan EPS CPU terpasang.</label></li>
-<li><input type="checkbox" class="task"><label>RAM terkunci dan cooler terpasang dengan benar.</label></li>
-<li><input type="checkbox" class="task"><label>Kabel CPU_FAN terhubung.</label></li>
-<li><input type="checkbox" class="task"><label>GPU terpasang dan kabel dayanya terhubung jika diperlukan.</label></li>
-<li><input type="checkbox" class="task"><label>Tidak ada sekrup atau benda asing di dalam casing.</label></li>
-<li><input type="checkbox" class="task"><label>Monitor terhubung ke output GPU atau motherboard yang tepat.</label></li>
+  <li><input type="checkbox" class="task"><label>Motherboard terpasang pada standoff yang benar.</label></li>
+  <li><input type="checkbox" class="task"><label>Kabel 24-pin motherboard dan EPS CPU terpasang.</label></li>
+  <li><input type="checkbox" class="task"><label>RAM terkunci dan cooler terpasang dengan benar.</label></li>
+  <li><input type="checkbox" class="task"><label>Kabel CPU_FAN terhubung.</label></li>
+  <li><input type="checkbox" class="task"><label>GPU terpasang dan kabel dayanya terhubung jika diperlukan.</label></li>
+  <li><input type="checkbox" class="task"><label>Tidak ada sekrup atau benda asing di dalam casing.</label></li>
+  <li><input type="checkbox" class="task"><label>Monitor terhubung ke output GPU atau motherboard yang tepat.</label></li>
 </ul>
-<p class="muted">Setelah semua aman, sambungkan kabel listrik, nyalakan PSU melalui saklarnya, lalu tekan tombol power casing. Perhatikan indikator motherboard dan tampilan monitor.</p>
-<div class="callout"><strong>Perlu diketahui</strong><p>Boot pertama, terutama pada platform baru atau setelah perubahan RAM, bisa membutuhkan waktu lebih lama karena proses memory training. Jangan langsung mematikan PC; cek manual motherboard untuk indikator normal.</p></div>
+<p class="muted">Setelah semua aman, sambungkan kabel listrik, nyalakan PSU lewat saklarnya, lalu tekan tombol power casing. Perhatikan indikator motherboard dan tampilan monitor.</p>
+<div class="callout"><strong>Perlu diketahui</strong><p>Boot pertama bisa lebih lama karena proses memory training. Jangan langsung mematikan PC; cek manual motherboard untuk indikator normal.</p></div>
 </section>
 
-<section class="section" id="bios"><div class="section-head"><div class="number">08</div><div><h2>Masuk dan mengatur BIOS / UEFI</h2><p>BIOS/UEFI adalah firmware untuk mengenali perangkat dan mengatur proses boot.</p></div></div>
+<!-- 08 BIOS -->
+<section class="section" id="s-bios" data-groups="rakit bios"><div class="section-head"><div class="number">08</div><div><h2>Masuk dan mengatur BIOS / UEFI</h2><p>BIOS/UEFI adalah firmware untuk mengenali perangkat dan mengatur proses boot.</p></div></div>
 <ol>
-<li>Nyalakan PC dan tekan tombol masuk BIOS sesuai motherboard, umumnya Delete atau F2.</li>
-<li>Pastikan CPU, kapasitas RAM, dan SSD terdeteksi.</li>
-<li>Periksa suhu CPU dalam keadaan idle di BIOS. Jika suhu terus naik secara tidak wajar, matikan PC dan periksa pemasangan cooler.</li>
-<li>Atur urutan boot agar USB installer berada di urutan pertama saat instalasi.</li>
-<li>Aktifkan fitur seperti XMP/EXPO hanya jika diperlukan, didukung, dan sistem stabil. Pengaturan ini bisa dikembalikan ke default bila bermasalah.</li>
-<li>Simpan perubahan dengan opsi Save & Exit.</li>
+  <li>Nyalakan PC dan tekan tombol masuk BIOS sesuai motherboard, umumnya Delete atau F2.</li>
+  <li>Pastikan CPU, kapasitas RAM, dan SSD terdeteksi.</li>
+  <li>Periksa suhu CPU saat idle. Jika suhu terus naik tidak wajar, matikan PC dan periksa pemasangan cooler.</li>
+  <li>Atur urutan boot agar USB installer berada di urutan pertama saat instalasi.</li>
+  <li>Aktifkan XMP/EXPO hanya jika didukung dan sistem stabil. Pengaturan ini bisa dikembalikan ke default.</li>
+  <li>Simpan perubahan dengan opsi Save &amp; Exit.</li>
 </ol>
-<div class="callout warn"><strong>Update BIOS</strong><p>Jangan melakukan update BIOS tanpa alasan yang jelas. Jika memang diperlukan untuk dukungan CPU atau perbaikan, gunakan file resmi untuk model motherboard yang tepat dan ikuti prosedur produsennya. Jangan mematikan listrik selama proses.</p></div>
+<div class="callout warn"><strong>Update BIOS</strong><p>Jangan update BIOS tanpa alasan yang jelas. Jika diperlukan, gunakan file resmi untuk model motherboard yang tepat dan jangan mematikan listrik selama proses.</p></div>
 </section>
 
-<section class="section" id="os"><div class="section-head"><div class="number">09</div><div><h2>Instalasi sistem operasi</h2><p>Gunakan installer resmi dan lisensi yang sah.</p></div></div>
-<div class="step"><div class="stepno">1</div><div><strong>Siapkan USB installer</strong><p>Gunakan komputer lain untuk membuat USB installer melalui alat resmi penyedia sistem operasi. USB akan diformat, jadi cadangkan file penting terlebih dahulu.</p></div></div>
-<div class="step"><div class="stepno">2</div><div><strong>Boot dari USB</strong><p>Colokkan USB ke PC baru, masuk boot menu/BIOS, lalu pilih USB installer.</p></div></div>
-<div class="step"><div class="stepno">3</div><div><strong>Ikuti proses instalasi</strong><p>Pilih bahasa, wilayah, dan opsi instalasi. Baca pilihan partisi dengan teliti. Menghapus atau memformat partisi akan menghilangkan data di partisi tersebut.</p></div></div>
-<div class="step"><div class="stepno">4</div><div><strong>Selesaikan konfigurasi awal</strong><p>Ikuti instruksi untuk membuat akun, mengatur jaringan, privasi, dan preferensi perangkat.</p></div></div>
-<div class="callout danger"><strong>Jaga data</strong><p>Pastikan drive yang dipilih benar. Jika ada data penting di drive, hentikan proses dan minta bantuan sebelum menghapus atau memformat partisi.</p></div>
+<!-- 09 OS -->
+<section class="section" id="s-os" data-groups="rakit os"><div class="section-head"><div class="number">09</div><div><h2>Instalasi sistem operasi</h2><p>Gunakan installer resmi dan lisensi yang sah.</p></div></div>
+<div class="step"><div class="stepno">1</div><div><strong>Siapkan USB installer</strong><p>Gunakan komputer lain dan alat resmi dari penyedia sistem operasi. USB akan diformat, jadi cadangkan file penting terlebih dahulu.</p></div></div>
+<div class="step"><div class="stepno">2</div><div><strong>Boot dari USB</strong><p>Colokkan USB ke PC, masuk boot menu, lalu pilih USB installer.</p></div></div>
+<div class="step"><div class="stepno">3</div><div><strong>Ikuti proses instalasi</strong><p>Pilih bahasa, wilayah, dan opsi instalasi. Baca pilihan partisi dengan teliti, karena memformat partisi menghapus datanya.</p></div></div>
+<div class="step"><div class="stepno">4</div><div><strong>Selesaikan konfigurasi awal</strong><p>Buat akun, atur jaringan, privasi, dan preferensi perangkat.</p></div></div>
+<div class="callout danger"><strong>Jaga data</strong><p>Pastikan drive yang dipilih benar. Jika ada data penting, hentikan proses dan minta bantuan sebelum menghapus atau memformat partisi.</p></div>
 </section>
 
-<section class="section" id="driver"><div class="section-head"><div class="number">10</div><div><h2>Driver, update, dan pengujian</h2><p>Setelah masuk desktop, lakukan konfigurasi dasar.</p></div></div>
+<!-- 10 Driver -->
+<section class="section" id="s-driver" data-groups="rakit driver"><div class="section-head"><div class="number">10</div><div><h2>Driver, update, dan pengujian</h2><p>Setelah masuk desktop, lakukan konfigurasi dasar.</p></div></div>
 <ul>
-<li>Jalankan pembaruan sistem operasi dari menu pengaturan resmi.</li>
-<li>Pasang driver chipset dari halaman resmi AMD/Intel atau produsen motherboard.</li>
-<li>Pasang driver grafis dari NVIDIA, AMD, atau Intel sesuai GPU.</li>
-<li>Pasang driver LAN/Wi-Fi/audio dari situs resmi motherboard jika belum terdeteksi otomatis.</li>
-<li>Buka Device Manager (Windows) dan periksa apakah ada perangkat dengan tanda peringatan.</li>
-<li>Uji suhu, kipas, suara, jaringan, port USB, audio, dan stabilitas sistem.</li>
-<li>Pasang aplikasi seperlunya dan aktifkan perlindungan keamanan.</li>
+  <li>Jalankan pembaruan sistem operasi dari menu pengaturan resmi.</li>
+  <li>Pasang driver chipset dari halaman resmi AMD/Intel atau produsen motherboard.</li>
+  <li>Pasang driver grafis dari NVIDIA, AMD, atau Intel sesuai GPU.</li>
+  <li>Pasang driver LAN/Wi-Fi/audio dari situs resmi motherboard jika belum terdeteksi.</li>
+  <li>Buka Device Manager (Windows) dan periksa perangkat yang memiliki tanda peringatan.</li>
+  <li>Uji suhu, kipas, suara, jaringan, port USB, dan stabilitas sistem.</li>
+  <li>Pasang aplikasi seperlunya dan aktifkan perlindungan keamanan.</li>
 </ul>
 <h3>Checklist setelah selesai</h3>
 <ul class="checklist">
-<li><input type="checkbox" class="task"><label>Sistem operasi berhasil masuk desktop.</label></li>
-<li><input type="checkbox" class="task"><label>Driver chipset dan grafis sudah terpasang.</label></li>
-<li><input type="checkbox" class="task"><label>Jaringan, audio, USB, dan display berfungsi.</label></li>
-<li><input type="checkbox" class="task"><label>Suhu dan kipas berada dalam kondisi wajar.</label></li>
+  <li><input type="checkbox" class="task"><label>Sistem operasi berhasil masuk desktop.</label></li>
+  <li><input type="checkbox" class="task"><label>Driver chipset dan grafis sudah terpasang.</label></li>
+  <li><input type="checkbox" class="task"><label>Jaringan, audio, USB, dan display berfungsi.</label></li>
+  <li><input type="checkbox" class="task"><label>Suhu dan kipas berada dalam kondisi wajar.</label></li>
 </ul>
 </section>
 
-<section class="section" id="masalah"><div class="section-head"><div class="number">11</div><div><h2>Masalah umum dan pemeriksaan awal</h2><p>Jangan panik. Periksa hal sederhana dan selalu matikan serta cabut listrik sebelum menyentuh komponen.</p></div></div>
-<input class="search" id="issueSearch" placeholder="Cari masalah, contoh: tidak tampil..." aria-label="Cari masalah">
+<!-- 11 Troubleshooting -->
+<section class="section" id="s-masalah" data-groups="rakit masalah"><div class="section-head"><div class="number">11</div><div><h2>Masalah umum dan pemeriksaan awal</h2><p>Periksa hal sederhana dan selalu matikan serta cabut listrik sebelum menyentuh komponen.</p></div></div>
+<input class="field" id="issueSearch" placeholder="Cari masalah, contoh: tidak tampil..." aria-label="Cari masalah">
 <div id="issueList">
-<div class="info issue"><strong>PC menyala tetapi monitor tidak menampilkan gambar</strong><p>Pastikan monitor menyala dan input display benar. Cek kabel monitor, output GPU/motherboard yang sesuai, pemasangan RAM, dan indikator debug motherboard.</p></div>
-<div class="info issue"><strong>PC tidak menyala sama sekali</strong><p>Periksa stopkontak, kabel listrik, saklar PSU, konektor 24-pin, EPS CPU, dan kabel tombol power casing berdasarkan manual.</p></div>
-<div class="info issue"><strong>PC menyala lalu mati kembali</strong><p>Matikan dan cabut listrik. Periksa pemasangan cooler, kemungkinan konektor longgar, dan apakah ada benda asing atau hubungan pendek. Minta bantuan teknisi jika belum jelas.</p></div>
-<div class="info issue"><strong>RAM tidak terdeteksi penuh</strong><p>Periksa apakah jenis dan kapasitas didukung, modul terpasang benar, serta slot yang digunakan sesuai rekomendasi manual motherboard.</p></div>
-<div class="info issue"><strong>SSD tidak muncul</strong><p>Periksa pemasangan M.2 atau kabel SATA dan daya. Pastikan slot M.2 yang digunakan mendukung jenis drive tersebut serta pengaturan BIOS yang relevan.</p></div>
-<div class="info issue"><strong>Suhu CPU tinggi</strong><p>Matikan PC jika suhu sangat tinggi atau sistem tidak stabil. Periksa pemasangan cooler, kipas CPU, dan plastik pelindung cooler. Jangan menyentuh heatsink saat panas.</p></div>
+  <div class="info issue"><strong>PC menyala tetapi monitor tidak menampilkan gambar</strong><p>Pastikan monitor menyala dan input display benar. Cek kabel monitor, output GPU/motherboard, pemasangan RAM, dan indikator debug motherboard.</p></div>
+  <div class="info issue" style="margin-top:10px"><strong>PC tidak menyala sama sekali</strong><p>Periksa stopkontak, kabel listrik, saklar PSU, konektor 24-pin, EPS CPU, dan kabel tombol power casing.</p></div>
+  <div class="info issue" style="margin-top:10px"><strong>PC menyala lalu mati kembali</strong><p>Matikan dan cabut listrik. Periksa pemasangan cooler, konektor yang longgar, dan kemungkinan hubungan pendek. Minta bantuan teknisi jika belum jelas.</p></div>
+  <div class="info issue" style="margin-top:10px"><strong>RAM tidak terdeteksi penuh</strong><p>Periksa jenis dan kapasitas yang didukung, pemasangan modul, serta slot sesuai rekomendasi manual motherboard.</p></div>
+  <div class="info issue" style="margin-top:10px"><strong>SSD tidak muncul</strong><p>Periksa pemasangan M.2 atau kabel SATA dan daya. Pastikan slot M.2 mendukung jenis drive tersebut.</p></div>
+  <div class="info issue" style="margin-top:10px"><strong>Suhu CPU tinggi</strong><p>Matikan PC jika suhu sangat tinggi atau sistem tidak stabil. Periksa pemasangan cooler dan kipas CPU. Jangan menyentuh heatsink saat panas.</p></div>
 </div>
 </section>
 
-<section class="section" id="checklist"><div class="section-head"><div class="number">✓</div><div><h2>Checklist lengkap perakitan</h2><p>Centang setiap poin saat sudah selesai. Progress tersimpan selama halaman ini tetap terbuka.</p></div></div>
-<ul class="checklist">
-<li><input type="checkbox" class="task"><label>Tujuan dan anggaran PC sudah ditentukan.</label></li>
-<li><input type="checkbox" class="task"><label>CPU, motherboard, RAM, GPU, PSU, casing, dan storage sudah dicek kompatibilitasnya.</label></li>
-<li><input type="checkbox" class="task"><label>Alat dan area kerja sudah disiapkan.</label></li>
-<li><input type="checkbox" class="task"><label>CPU dan RAM terpasang.</label></li>
-<li><input type="checkbox" class="task"><label>SSD M.2 dan CPU cooler terpasang jika digunakan.</label></li>
-<li><input type="checkbox" class="task"><label>Motherboard dan PSU terpasang pada casing.</label></li>
-<li><input type="checkbox" class="task"><label>Storage SATA dan GPU terpasang jika digunakan.</label></li>
-<li><input type="checkbox" class="task"><label>Semua kabel daya, front panel, USB, audio, dan kipas diperiksa.</label></li>
-<li><input type="checkbox" class="task"><label>PC berhasil melewati tes pertama dan masuk BIOS.</label></li>
-<li><input type="checkbox" class="task"><label>Sistem operasi berhasil diinstal.</label></li>
-<li><input type="checkbox" class="task"><label>Driver, update, dan pengujian akhir selesai.</label></li>
-</ul>
-<button class="btn secondary" id="resetTasks">Reset checklist</button>
-</section>
-
-<section class="section" id="tanya"><div class="section-head"><div class="number">Q&A</div><div><h2>Punya pertanyaan?</h2><p>Kirim pertanyaan seputar komponen, perakitan, BIOS, atau masalah PC. Jawaban admin akan muncul di sini otomatis.</p></div></div>
+<!-- 12 Q&A -->
+<section class="section" id="s-tanya" data-groups="rakit tanya"><div class="section-head"><div class="number">Q&amp;A</div><div><h2>Punya pertanyaan?</h2><p>Kirim pertanyaan seputar komponen, perakitan, BIOS, atau masalah PC. Jawaban admin akan muncul di sini otomatis.</p></div></div>
 <form id="questionForm">
   <div class="grid2">
-    <label>Nama (opsional)<input class="search" id="questionName" maxlength="60" placeholder="Nama kamu"></label>
+    <label>Nama (opsional)<input class="field" id="questionName" maxlength="60" placeholder="Nama kamu"></label>
     <label>Kategori
-      <select class="search" id="questionCategory" required>
+      <select class="field" id="questionCategory" required>
         <option value="Komponen PC">Komponen PC</option>
         <option value="Kompatibilitas">Kompatibilitas</option>
         <option value="Proses perakitan">Proses perakitan</option>
@@ -331,7 +350,7 @@ td:first-child{color:var(--text);font-weight:700}
     </label>
   </div>
   <label for="questionText"><strong>Tulis pertanyaan kamu</strong></label>
-  <textarea id="questionText" class="search" rows="5" maxlength="2000" required placeholder="Contoh: Apakah Ryzen 5 5600G cocok dengan motherboard A520M?"></textarea>
+  <textarea id="questionText" class="field" rows="5" minlength="8" maxlength="2000" required placeholder="Contoh: Apakah Ryzen 5 5600G cocok dengan motherboard A520M?"></textarea>
   <button class="btn" id="sendQuestion" type="submit">Kirim pertanyaan →</button>
   <p id="questionFeedback" class="muted" role="status" aria-live="polite" style="margin-top:12px"></p>
 </form>
@@ -342,12 +361,31 @@ td:first-child{color:var(--text);font-weight:700}
 </div>
 </section>
 
-<section class="section faq" id="faq"><div class="section-head"><div class="number">?</div><div><h2>Pertanyaan yang sering ditanyakan</h2><p>Jawaban singkat untuk pemula.</p></div></div>
-<details><summary>Apakah PC bisa menyala tanpa VGA card?</summary><p>Bisa jika CPU memiliki grafis terintegrasi dan motherboard menyediakan output display. Jika CPU tidak memiliki iGPU, biasanya diperlukan kartu grafis terpisah.</p></details>
+<!-- 11b Checklist -->
+<section class="section" id="s-checklist" data-groups="checklist"><div class="section-head"><div class="number">✓</div><div><h2>Checklist lengkap perakitan</h2><p>Centang setiap poin saat sudah selesai. Progress tersimpan selama halaman ini terbuka.</p></div></div>
+<ul class="checklist">
+  <li><input type="checkbox" class="task"><label>Tujuan dan anggaran PC sudah ditentukan.</label></li>
+  <li><input type="checkbox" class="task"><label>CPU, motherboard, RAM, GPU, PSU, casing, dan storage sudah dicek kompatibilitasnya.</label></li>
+  <li><input type="checkbox" class="task"><label>Alat dan area kerja sudah disiapkan.</label></li>
+  <li><input type="checkbox" class="task"><label>CPU dan RAM terpasang.</label></li>
+  <li><input type="checkbox" class="task"><label>SSD M.2 dan CPU cooler terpasang jika digunakan.</label></li>
+  <li><input type="checkbox" class="task"><label>Motherboard dan PSU terpasang pada casing.</label></li>
+  <li><input type="checkbox" class="task"><label>Storage SATA dan GPU terpasang jika digunakan.</label></li>
+  <li><input type="checkbox" class="task"><label>Semua kabel daya, front panel, USB, audio, dan kipas diperiksa.</label></li>
+  <li><input type="checkbox" class="task"><label>PC berhasil melewati tes pertama dan masuk BIOS.</label></li>
+  <li><input type="checkbox" class="task"><label>Sistem operasi berhasil diinstal.</label></li>
+  <li><input type="checkbox" class="task"><label>Driver, update, dan pengujian akhir selesai.</label></li>
+</ul>
+<button class="btn secondary" id="resetTasks">Reset checklist</button>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="s-faq" data-groups="rakit"><div class="section-head"><div class="number">?</div><div><h2>Pertanyaan yang sering ditanyakan</h2><p>Jawaban singkat untuk pemula.</p></div></div>
+<details><summary>Apakah PC bisa menyala tanpa VGA card?</summary><p>Bisa jika CPU memiliki grafis terintegrasi dan motherboard menyediakan output display.</p></details>
 <details><summary>Apakah semua komponen harus baru?</summary><p>Tidak harus, tetapi komponen bekas perlu diperiksa kondisi, fungsi, kelengkapan, dan garansinya. PSU bekas yang tidak jelas kondisinya sebaiknya dihindari.</p></details>
 <details><summary>Apakah thermal paste wajib?</summary><p>Antara CPU dan cooler perlu antarmuka termal. Banyak cooler sudah memiliki thermal paste bawaan. Jangan menambahkan pasta baru di atas pasta bawaan.</p></details>
-<details><summary>Berapa lama merakit PC?</summary><p>Untuk pemula, siapkan waktu yang cukup dan jangan terburu-buru. Waktu bergantung pada jenis casing, jumlah komponen, dan pengalaman.</p></details>
-<details><summary>Kalau tidak yakin saat memasang kabel?</summary><p>Berhenti dulu, cabut listrik, lalu cocokkan konektor dengan label dan diagram pada manual motherboard atau PSU. Jangan menebak atau memaksa konektor.</p></details>
+<details><summary>Berapa lama merakit PC?</summary><p>Untuk pemula, siapkan waktu yang cukup dan jangan terburu-buru.</p></details>
+<details><summary>Kalau tidak yakin saat memasang kabel?</summary><p>Berhenti dulu, cabut listrik, lalu cocokkan konektor dengan label dan diagram pada manual. Jangan menebak atau memaksa konektor.</p></details>
 </section>
 
 </div>
@@ -365,81 +403,84 @@ const nav = document.getElementById('navlinks');
 menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-// ---------- Grup tutorial: setiap pilihan menu hanya menampilkan bagiannya ----------
-const GROUPS = {
-  rakit: ['persiapan', 'komponen', 'kompatibilitas', 'alat', 'perakitan', 'kabel', 'boot', 'faq'],
-  kompat: ['kompatibilitas'],
-  bios: ['bios'],
-  os: ['os'],
-  driver: ['driver'],
-  masalah: ['masalah'],
-  tanya: ['tanya'],
-  checklist: ['checklist'],
-};
-
+// ---------- Elemen dasar ----------
 const menuView = document.getElementById('menu-view');
 const tutorialView = document.getElementById('tutorial-view');
-const sections = [...document.querySelectorAll('.content section[id]')];
-const sideLinks = [...document.querySelectorAll('.side a')];
+const sections = [...document.querySelectorAll('section[data-groups]')];
+const sideLinks = [...document.querySelectorAll('#sideNav a')];
+const tasks = [...document.querySelectorAll('.task')];
+const fill = document.getElementById('progressFill');
+const txt = document.getElementById('progressText');
 let currentGroup = null;
+
+// Grup yang dipakai menu: rakit, kompat, bios, os, driver, masalah, tanya, checklist
+const GROUPS = ['rakit', 'kompat', 'bios', 'os', 'driver', 'masalah', 'tanya', 'checklist'];
+
+function inGroup(section, group) {
+  return section.dataset.groups.split(' ').includes(group);
+}
 
 function showView(name) {
   menuView.classList.toggle('active', name === 'menu');
   tutorialView.classList.toggle('active', name === 'tutorial');
 }
 
-function showGroup(key) {
-  currentGroup = key;
-  const allowed = GROUPS[key];
-  sections.forEach(s => { s.style.display = allowed.includes(s.id) ? '' : 'none'; });
+function showGroup(group) {
+  currentGroup = group;
+  sections.forEach(s => { s.style.display = inGroup(s, group) ? '' : 'none'; });
   sideLinks.forEach(a => {
-    const id = a.getAttribute('href').slice(1);
-    a.style.display = allowed.includes(id) ? '' : 'none';
+    const sec = document.getElementById(a.dataset.id);
+    a.style.display = sec && inGroup(sec, group) ? '' : 'none';
   });
   updateProgress();
 }
 
-function groupForSection(id) {
-  if (currentGroup && GROUPS[currentGroup].includes(id)) return currentGroup;
-  return Object.keys(GROUPS).find(k => GROUPS[k].includes(id)) || null;
+function updateProgress() {
+  const visible = tasks.filter(t => t.closest('section').style.display !== 'none');
+  const done = visible.filter(t => t.checked).length;
+  fill.style.width = (visible.length ? done / visible.length * 100 : 0) + '%';
+  txt.textContent = `${done} dari ${visible.length} checklist selesai`;
 }
+tasks.forEach(t => t.addEventListener('change', updateProgress));
 
+// ---------- Routing ----------
 function route() {
-  const id = decodeURIComponent(location.hash.slice(1));
-  if (!id || id === 'menu') {
+  const hash = decodeURIComponent(location.hash.slice(1));
+
+  // Menu utama
+  if (!hash || hash === 'menu') {
+    currentGroup = null;
     showView('menu');
     window.scrollTo(0, 0);
     return;
   }
-  if (GROUPS[id]) {
-    showGroup(id);
+
+  // Pilihan dari menu (misalnya #rakit, #bios)
+  if (GROUPS.includes(hash)) {
+    showGroup(hash);
     showView('tutorial');
     window.scrollTo(0, 0);
     return;
   }
-  const group = groupForSection(id);
-  if (group) {
-    showGroup(group);
+
+  // Bagian tertentu (misalnya #s-bios dari daftar isi)
+  const section = document.getElementById(hash);
+  if (section && section.dataset.groups) {
+    if (!currentGroup || !inGroup(section, currentGroup)) {
+      showGroup(section.dataset.groups.split(' ')[0]);
+    }
     showView('tutorial');
-    requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ block: 'start' }));
+    requestAnimationFrame(() => section.scrollIntoView({ block: 'start' }));
     return;
   }
+
   showView('menu');
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 
-// ---------- Checklist & progress ----------
-const tasks = [...document.querySelectorAll('.task')];
-const fill = document.getElementById('progressFill');
-const txt = document.getElementById('progressText');
-function updateProgress() {
-  const visibleTasks = tasks.filter(t => t.closest('section').style.display !== 'none');
-  const done = visibleTasks.filter(t => t.checked).length;
-  fill.style.width = (visibleTasks.length ? done / visibleTasks.length * 100 : 0) + '%';
-  txt.textContent = `${done} dari ${visibleTasks.length} checklist selesai`;
-}
-tasks.forEach(t => t.addEventListener('change', updateProgress));
+// ---------- Tombol-tombol ----------
+document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 document.getElementById('resetTasks').addEventListener('click', () => {
   tasks.forEach(t => t.checked = false);
   updateProgress();
@@ -449,17 +490,14 @@ document.getElementById('resetTasks').addEventListener('click', () => {
 document.getElementById('issueSearch').addEventListener('input', e => {
   const q = e.target.value.toLowerCase();
   document.querySelectorAll('.issue').forEach(item => {
-    item.style.display = item.textContent.toLowerCase().includes(q) ? 'block' : 'none';
+    item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
   });
 });
-
-// ---------- Tombol kembali ke atas ----------
-document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // ---------- Sorot daftar isi ----------
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {
-    sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+    sideLinks.forEach(a => a.classList.toggle('active', a.dataset.id === entry.target.id));
   }
 }), { rootMargin: '-25% 0px -65% 0px' });
 sections.forEach(s => observer.observe(s));
@@ -511,7 +549,7 @@ function renderAnswers(items) {
   }
 }
 
-// Ambil jawaban dari server. Hanya render ulang kalau ada perubahan.
+// Ambil jawaban dari server; render ulang hanya jika ada perubahan
 async function loadAnswers(force = false) {
   if (document.hidden && !force) return;
   try {
@@ -532,8 +570,6 @@ async function loadAnswers(force = false) {
     if (!lastAnswersJson) answersBox.textContent = 'Jawaban belum dapat dimuat.';
   }
 }
-
-// Jawaban dari Discord akan muncul otomatis dalam beberapa detik
 setInterval(() => loadAnswers(), 5000);
 
 form.addEventListener('submit', async (ev) => {
@@ -567,7 +603,6 @@ form.addEventListener('submit', async (ev) => {
   } finally {
     button.disabled = false;
   }
-
   loadAnswers(true);
 });
 
