@@ -20,12 +20,8 @@ button,input,select,textarea{font:inherit}
 .navlinks{display:flex;gap:20px;color:var(--muted);font-size:13px}
 .navlinks a:hover{color:var(--green)}
 .menu{display:none;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
-
-/* Tampilan */
 .view{display:none}
 .view.active{display:block}
-
-/* Menu pilihan */
 .hero{padding:70px 0 40px}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
 .dot{width:8px;height:8px;background:var(--green);border-radius:50%;box-shadow:0 0 15px var(--green)}
@@ -39,8 +35,6 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-2px;margin:18
 .choice p{margin:0;color:var(--muted);font-size:13px}
 .choice.main{border-color:var(--green2);background:linear-gradient(160deg,#1d3b2c,var(--panel))}
 .menu-foot{margin-top:30px;color:var(--muted);font-size:13px}
-
-/* Tutorial */
 .backbar{padding:18px 0 0}
 .btn{border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:#07130d;font-weight:800;cursor:pointer;display:inline-block}
 .btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
@@ -91,7 +85,6 @@ td:first-child{color:var(--text);font-weight:700}
 .faq p{color:var(--muted);margin:8px 0 0}
 .footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
 .backtop{position:fixed;right:22px;bottom:22px;border:1px solid var(--line);background:var(--green);color:#07130d;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
-
 @media(max-width:850px){
   .layout{grid-template-columns:1fr}
   .sidebar{position:static}
@@ -113,7 +106,7 @@ td:first-child{color:var(--text);font-weight:700}
 <header class="topbar"><div class="wrap nav">
   <a class="brand" href="#menu">PC<span>BUILDER</span> GUIDE</a>
   <nav class="navlinks" id="navlinks">
-    <a href="#persiapan">Rakit PC</a>
+    <a href="#rakit">Rakit PC</a>
     <a href="#bios">BIOS</a>
     <a href="#os">Instalasi OS</a>
     <a href="#masalah">Troubleshooting</a>
@@ -124,16 +117,16 @@ td:first-child{color:var(--text);font-weight:700}
 
 <main>
 
-<!-- ============ TAMPILAN 1: MENU PILIHAN ============ -->
+<!-- ============ MENU PILIHAN ============ -->
 <div id="menu-view" class="view active">
-<section class="hero wrap" id="menu">
+<section class="hero wrap">
   <div class="eyebrow"><span class="dot"></span> Panduan pemula</div>
   <h1>Mau ngapain hari ini?<br><span style="color:var(--green)">Pilih di bawah.</span></h1>
-  <p>Setiap pilihan membuka bagian tutorial yang relevan. Kamu bisa kembali ke menu ini kapan saja.</p>
+  <p>Setiap pilihan hanya membuka bagian yang relevan. Kamu bisa kembali ke menu ini kapan saja.</p>
 
   <div class="choices">
-    <a class="choice main" href="#persiapan"><span class="num">01</span><strong>Rakit PC dari awal</strong><p>Tutorial lengkap dari persiapan komponen sampai PC menyala.</p></a>
-    <a class="choice" href="#kompatibilitas"><span class="num">03</span><strong>Cek kompatibilitas</strong><p>Pastikan CPU, RAM, motherboard, dan casing cocok.</p></a>
+    <a class="choice main" href="#rakit"><span class="num">01</span><strong>Rakit PC dari awal</strong><p>Tutorial lengkap dari persiapan komponen sampai PC menyala.</p></a>
+    <a class="choice" href="#kompat"><span class="num">03</span><strong>Cek kompatibilitas</strong><p>Pastikan CPU, RAM, motherboard, dan casing cocok.</p></a>
     <a class="choice" href="#bios"><span class="num">08</span><strong>Pengaturan BIOS</strong><p>Masuk BIOS, cek perangkat, atur urutan boot.</p></a>
     <a class="choice" href="#os"><span class="num">09</span><strong>Instalasi Windows / OS</strong><p>Buat USB installer, boot, dan ikuti proses instalasi.</p></a>
     <a class="choice" href="#driver"><span class="num">10</span><strong>Driver & pengujian</strong><p>Pasang driver chipset, grafis, LAN, dan audio.</p></a>
@@ -141,11 +134,10 @@ td:first-child{color:var(--text);font-weight:700}
     <a class="choice" href="#tanya"><span class="num">Q&A</span><strong>Tanya admin</strong><p>Kirim pertanyaan dan lihat jawaban admin.</p></a>
     <a class="choice" href="#checklist"><span class="num">✓</span><strong>Checklist</strong><p>Centang progres perakitan dari awal sampai selesai.</p></a>
   </div>
-  <p class="menu-foot">Mulai dari bagian yang kamu butuhkan saja, atau ikuti urutan Rakit PC dari awal.</p>
 </section>
 </div>
 
-<!-- ============ TAMPILAN 2: TUTORIAL ============ -->
+<!-- ============ TUTORIAL ============ -->
 <div id="tutorial-view" class="view">
 <div class="wrap backbar">
   <a class="btn secondary" href="#menu">← Kembali ke menu</a>
@@ -306,7 +298,7 @@ td:first-child{color:var(--text);font-weight:700}
 </section>
 
 <section class="section" id="checklist"><div class="section-head"><div class="number">✓</div><div><h2>Checklist lengkap perakitan</h2><p>Centang setiap poin saat sudah selesai. Progress tersimpan selama halaman ini tetap terbuka.</p></div></div>
-<ul class="checklist" id="mainChecklist">
+<ul class="checklist">
 <li><input type="checkbox" class="task"><label>Tujuan dan anggaran PC sudah ditentukan.</label></li>
 <li><input type="checkbox" class="task"><label>CPU, motherboard, RAM, GPU, PSU, casing, dan storage sudah dicek kompatibilitasnya.</label></li>
 <li><input type="checkbox" class="task"><label>Alat dan area kerja sudah disiapkan.</label></li>
@@ -322,7 +314,7 @@ td:first-child{color:var(--text);font-weight:700}
 <button class="btn secondary" id="resetTasks">Reset checklist</button>
 </section>
 
-<section class="section" id="tanya"><div class="section-head"><div class="number">Q&A</div><div><h2>Punya pertanyaan?</h2><p>Kirim pertanyaan seputar komponen, perakitan, BIOS, atau masalah PC. Admin dapat membaca pesan yang kamu kirim.</p></div></div>
+<section class="section" id="tanya"><div class="section-head"><div class="number">Q&A</div><div><h2>Punya pertanyaan?</h2><p>Kirim pertanyaan seputar komponen, perakitan, BIOS, atau masalah PC. Jawaban admin akan muncul di sini otomatis.</p></div></div>
 <form id="questionForm">
   <div class="grid2">
     <label>Nama (opsional)<input class="search" id="questionName" maxlength="60" placeholder="Nama kamu"></label>
@@ -361,7 +353,6 @@ td:first-child{color:var(--text);font-weight:700}
 </div>
 </div>
 </div>
-</div>
 </main>
 
 <footer class="footer"><div class="wrap">PC Builder Guide • Materi edukasi merakit komputer untuk pemula.<br>Selalu utamakan manual resmi tiap komponen dan prosedur keselamatan. © 2026</div></footer>
@@ -374,40 +365,81 @@ const nav = document.getElementById('navlinks');
 menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
 
-// ---------- Pindah tampilan: menu <-> tutorial ----------
+// ---------- Grup tutorial: setiap pilihan menu hanya menampilkan bagiannya ----------
+const GROUPS = {
+  rakit: ['persiapan', 'komponen', 'kompatibilitas', 'alat', 'perakitan', 'kabel', 'boot', 'faq'],
+  kompat: ['kompatibilitas'],
+  bios: ['bios'],
+  os: ['os'],
+  driver: ['driver'],
+  masalah: ['masalah'],
+  tanya: ['tanya'],
+  checklist: ['checklist'],
+};
+
 const menuView = document.getElementById('menu-view');
 const tutorialView = document.getElementById('tutorial-view');
+const sections = [...document.querySelectorAll('.content section[id]')];
+const sideLinks = [...document.querySelectorAll('.side a')];
+let currentGroup = null;
 
 function showView(name) {
   menuView.classList.toggle('active', name === 'menu');
   tutorialView.classList.toggle('active', name === 'tutorial');
 }
 
+function showGroup(key) {
+  currentGroup = key;
+  const allowed = GROUPS[key];
+  sections.forEach(s => { s.style.display = allowed.includes(s.id) ? '' : 'none'; });
+  sideLinks.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    a.style.display = allowed.includes(id) ? '' : 'none';
+  });
+  updateProgress();
+}
+
+function groupForSection(id) {
+  if (currentGroup && GROUPS[currentGroup].includes(id)) return currentGroup;
+  return Object.keys(GROUPS).find(k => GROUPS[k].includes(id)) || null;
+}
+
 function route() {
   const id = decodeURIComponent(location.hash.slice(1));
-  const target = id ? document.getElementById(id) : null;
-  if (target && tutorialView.contains(target)) {
-    showView('tutorial');
-    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
-  } else {
+  if (!id || id === 'menu') {
     showView('menu');
     window.scrollTo(0, 0);
+    return;
   }
+  if (GROUPS[id]) {
+    showGroup(id);
+    showView('tutorial');
+    window.scrollTo(0, 0);
+    return;
+  }
+  const group = groupForSection(id);
+  if (group) {
+    showGroup(group);
+    showView('tutorial');
+    requestAnimationFrame(() => document.getElementById(id).scrollIntoView({ block: 'start' }));
+    return;
+  }
+  showView('menu');
+  window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
-route();
 
 // ---------- Checklist & progress ----------
 const tasks = [...document.querySelectorAll('.task')];
 const fill = document.getElementById('progressFill');
 const txt = document.getElementById('progressText');
 function updateProgress() {
-  const done = tasks.filter(t => t.checked).length;
-  fill.style.width = (done / tasks.length * 100) + '%';
-  txt.textContent = `${done} dari ${tasks.length} checklist selesai`;
+  const visibleTasks = tasks.filter(t => t.closest('section').style.display !== 'none');
+  const done = visibleTasks.filter(t => t.checked).length;
+  fill.style.width = (visibleTasks.length ? done / visibleTasks.length * 100 : 0) + '%';
+  txt.textContent = `${done} dari ${visibleTasks.length} checklist selesai`;
 }
 tasks.forEach(t => t.addEventListener('change', updateProgress));
-updateProgress();
 document.getElementById('resetTasks').addEventListener('click', () => {
   tasks.forEach(t => t.checked = false);
   updateProgress();
@@ -424,9 +456,7 @@ document.getElementById('issueSearch').addEventListener('input', e => {
 // ---------- Tombol kembali ke atas ----------
 document.getElementById('backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-// ---------- Sorot daftar isi sesuai bagian yang terlihat ----------
-const sections = [...document.querySelectorAll('.content section[id]')];
-const sideLinks = [...document.querySelectorAll('.side a')];
+// ---------- Sorot daftar isi ----------
 const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) {
     sideLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
@@ -434,11 +464,12 @@ const observer = new IntersectionObserver(entries => entries.forEach(entry => {
 }), { rootMargin: '-25% 0px -65% 0px' });
 sections.forEach(s => observer.observe(s));
 
-// ---------- Q&A: kirim pertanyaan & tampilkan jawaban (via server) ----------
+// ---------- Q&A ----------
 const form = document.getElementById('questionForm');
 const feedback = document.getElementById('questionFeedback');
 const button = document.getElementById('sendQuestion');
 const answersBox = document.getElementById('publicAnswers');
+let lastAnswersJson = '';
 
 function getVisitorToken() {
   let token = localStorage.getItem('pc_visitor_token');
@@ -449,49 +480,61 @@ function getVisitorToken() {
   return token;
 }
 
-async function loadAnswers() {
+function renderAnswers(items) {
   answersBox.replaceChildren();
+  if (!items.length) {
+    answersBox.textContent = 'Belum ada pertanyaan dari browser ini.';
+    return;
+  }
+  for (const q of items) {
+    const card = document.createElement('article');
+    card.className = 'info';
+    card.style.marginBottom = '12px';
+
+    const title = document.createElement('strong');
+    title.textContent = `#${q.id} • ${q.category}`;
+
+    const question = document.createElement('p');
+    question.textContent = `Pertanyaanmu: ${q.question}`;
+
+    const answer = document.createElement('p');
+    if (q.answer) {
+      answer.textContent = `Jawaban admin: ${q.answer}`;
+      answer.style.color = '#7ddca0';
+    } else {
+      answer.textContent = 'Menunggu jawaban admin.';
+      answer.style.color = '#9fb3a8';
+    }
+
+    card.append(title, question, answer);
+    answersBox.append(card);
+  }
+}
+
+// Ambil jawaban dari server. Hanya render ulang kalau ada perubahan.
+async function loadAnswers(force = false) {
+  if (document.hidden && !force) return;
   try {
     const res = await fetch('/api/answers', {
       headers: { 'x-visitor-token': getVisitorToken() },
+      cache: 'no-store',
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Gagal memuat.');
     const items = data.items || [];
-
-    if (!items.length) {
-      answersBox.textContent = 'Belum ada pertanyaan dari browser ini.';
-      return;
-    }
-
-    for (const q of items) {
-      const card = document.createElement('article');
-      card.className = 'info';
-      card.style.marginBottom = '12px';
-
-      const title = document.createElement('strong');
-      title.textContent = `#${q.id} • ${q.category}`;
-
-      const question = document.createElement('p');
-      question.textContent = `Pertanyaanmu: ${q.question}`;
-
-      const answer = document.createElement('p');
-      if (q.answer) {
-        answer.textContent = `Jawaban admin: ${q.answer}`;
-        answer.style.color = '#7ddca0';
-      } else {
-        answer.textContent = 'Menunggu jawaban admin.';
-        answer.style.color = '#9fb3a8';
-      }
-
-      card.append(title, question, answer);
-      answersBox.append(card);
+    const json = JSON.stringify(items);
+    if (force || json !== lastAnswersJson) {
+      lastAnswersJson = json;
+      renderAnswers(items);
     }
   } catch (err) {
     console.error(err);
-    answersBox.textContent = 'Jawaban belum dapat dimuat.';
+    if (!lastAnswersJson) answersBox.textContent = 'Jawaban belum dapat dimuat.';
   }
 }
+
+// Jawaban dari Discord akan muncul otomatis dalam beberapa detik
+setInterval(() => loadAnswers(), 5000);
 
 form.addEventListener('submit', async (ev) => {
   ev.preventDefault();
@@ -508,7 +551,6 @@ form.addEventListener('submit', async (ev) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name, category, question, visitorToken: getVisitorToken() }),
     });
-
     const text = await res.text();
     let data = {};
     try {
@@ -516,7 +558,6 @@ form.addEventListener('submit', async (ev) => {
     } catch {
       data = { error: 'Server error (' + res.status + ')' };
     }
-
     if (!res.ok) throw new Error(data.error || 'Gagal mengirim.');
 
     feedback.textContent = 'Pertanyaan terkirim. Admin akan menjawab lewat Discord.';
@@ -527,10 +568,12 @@ form.addEventListener('submit', async (ev) => {
     button.disabled = false;
   }
 
-  loadAnswers();
+  loadAnswers(true);
 });
 
-loadAnswers();
+// ---------- Start ----------
+route();
+loadAnswers(true);
 </script>
 
 </body>
